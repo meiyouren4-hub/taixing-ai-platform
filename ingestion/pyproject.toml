@@ -1,0 +1,6 @@
+﻿[project]
+name = "taixing-ingestion"
+version = "1.0.0"
+description = "Taixing AI Ingestion Pipeline"
+requires-python = ">=3.11"
+dependencies = []

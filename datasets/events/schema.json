@@ -1,0 +1,69 @@
+{
+  "entity_type": "Event",
+  "version": "1.0",
+  "required_fields": [
+    "uuid",
+    "name",
+    "description",
+    "chapter"
+  ],
+  "optional_fields": [
+    "aliases",
+    "event_type",
+    "significance",
+    "source_chapter_start",
+    "source_chapter_end",
+    "participants",
+    "participant_factions",
+    "references",
+    "outcomes",
+    "tags"
+  ],
+  "field_validation": {
+    "chapter": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "participants": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "ref_entity": "Character"
+      }
+    },
+    "participant_factions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "ref_entity": "Faction"
+      }
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "battle",
+        "political",
+        "exam",
+        "rally",
+        "discovery",
+        "ceremony",
+        "travel",
+        "other"
+      ]
+    },
+    "significance": {
+      "type": "string",
+      "enum": [
+        "minor",
+        "major",
+        "critical",
+        "world-changing"
+      ]
+    }
+  },
+  "cross_entity_rules": [
+    "participants must exist in characters dataset",
+    "participant_factions must exist in factions dataset",
+    "referenced locations must exist in locations dataset"
+  ]
+}

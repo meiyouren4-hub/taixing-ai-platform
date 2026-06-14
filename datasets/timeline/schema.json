@@ -1,0 +1,39 @@
+{
+  "entity_type": "Timeline",
+  "version": "1.0",
+  "required_fields": [
+    "uuid",
+    "tick",
+    "name"
+  ],
+  "optional_fields": [
+    "aliases",
+    "description",
+    "source_chapter",
+    "event_references",
+    "participant_factions",
+    "world_state_version",
+    "tags"
+  ],
+  "field_validation": {
+    "tick": {
+      "type": "integer",
+      "min": 1,
+      "unique": true
+    },
+    "event_references": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "ref_entity": "Event"
+      }
+    },
+    "participant_factions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "ref_entity": "Faction"
+      }
+    }
+  }
+}

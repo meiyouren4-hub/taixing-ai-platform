@@ -1,0 +1,115 @@
+{
+  "entity_type": "Character",
+  "version": "1.0",
+  "required_fields": [
+    "uuid",
+    "name",
+    "description"
+  ],
+  "optional_fields": [
+    "aliases",
+    "faction",
+    "power_level",
+    "morale",
+    "status",
+    "importance",
+    "source_chapter_start",
+    "source_chapter_end",
+    "references",
+    "tags",
+    "embedding"
+  ],
+  "field_validation": {
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f-]+$",
+      "description": "UUID v4"
+    },
+    "name": {
+      "type": "string",
+      "min_length": 1,
+      "max_length": 200,
+      "unique": true
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Alternative names for entity resolution"
+    },
+    "faction": {
+      "type": "string",
+      "ref_entity": "Faction",
+      "ref_field": "name",
+      "nullable": true
+    },
+    "power_level": {
+      "type": "integer",
+      "min": 1,
+      "max": 100
+    },
+    "morale": {
+      "type": "integer",
+      "min": 0,
+      "max": 100
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "deceased",
+        "unknown"
+      ]
+    },
+    "importance": {
+      "type": "string",
+      "enum": [
+        "protagonist",
+        "major",
+        "supporting",
+        "minor",
+        "cameo"
+      ]
+    },
+    "references": {
+      "type": "object",
+      "properties": {
+        "factions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "ref_entity": "Faction"
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "ref_entity": "Event"
+          }
+        },
+        "locations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "ref_entity": "Location"
+          }
+        },
+        "characters": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "ref_entity": "Character"
+          }
+        }
+      }
+    }
+  },
+  "cross_entity_rules": [
+    "faction must exist in factions dataset if non-empty",
+    "referenced characters must exist in characters dataset",
+    "referenced events must exist in events dataset"
+  ]
+}

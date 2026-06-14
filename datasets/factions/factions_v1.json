@@ -1,0 +1,135 @@
+{
+  "version": "1.0",
+  "entity_type": "Faction",
+  "count": 4,
+  "factions": [
+    {
+      "uuid": "b2c3d4e5-0001-4000-8000-000000000001",
+      "name": "Star Academy",
+      "aliases": [
+        "Celestial Academy",
+        "The Academy"
+      ],
+      "leader": "Master Wei",
+      "description": "Elite training institution that shapes the future warriors of the cosmos.",
+      "founding_chapter": "1",
+      "headquarters": "Star Academy Campus",
+      "source_chapter_start": "1",
+      "source_chapter_end": "ongoing",
+      "references": {
+        "characters": [
+          "Lu Yin",
+          "Master Wei"
+        ],
+        "events": [
+          "Star Academy Entrance Exam"
+        ],
+        "locations": [
+          "Star Academy Campus",
+          "Library of Ages"
+        ]
+      },
+      "tags": [
+        "academy",
+        "training",
+        "neutral"
+      ]
+    },
+    {
+      "uuid": "b2c3d4e5-0002-4000-8000-000000000002",
+      "name": "Rebels",
+      "aliases": [
+        "Freedom Fighters",
+        "Resistance"
+      ],
+      "leader": "Alice",
+      "description": "Freedom fighters opposing the tyranny of the Empire.",
+      "founding_chapter": "1",
+      "headquarters": "Hidden Base Omega",
+      "source_chapter_start": "1",
+      "source_chapter_end": "ongoing",
+      "references": {
+        "characters": [
+          "Alice",
+          "Charlie"
+        ],
+        "events": [
+          "Dawn Battle",
+          "Rebel Rally"
+        ],
+        "locations": [
+          "Hidden Base Omega"
+        ],
+        "factions": [
+          "Empire"
+        ]
+      },
+      "tags": [
+        "resistance",
+        "freedom",
+        "rebellion"
+      ]
+    },
+    {
+      "uuid": "b2c3d4e5-0003-4000-8000-000000000003",
+      "name": "Empire",
+      "aliases": [
+        "Galactic Empire",
+        "The Throne"
+      ],
+      "leader": "Emperor Zarkon",
+      "description": "Authoritarian regime controlling vast territories across the cosmos.",
+      "founding_chapter": "0",
+      "headquarters": "Imperial Capital",
+      "source_chapter_start": "0",
+      "source_chapter_end": "ongoing",
+      "references": {
+        "characters": [
+          "Bob"
+        ],
+        "events": [
+          "Dawn Battle",
+          "Empire Strike Back"
+        ],
+        "locations": [
+          "Imperial Capital"
+        ],
+        "factions": [
+          "Rebels"
+        ]
+      },
+      "tags": [
+        "empire",
+        "authoritarian",
+        "military"
+      ]
+    },
+    {
+      "uuid": "b2c3d4e5-0004-4000-8000-000000000004",
+      "name": "Council of Elders",
+      "aliases": [
+        "The Council",
+        "Elder Council"
+      ],
+      "leader": "",
+      "description": "Ancient council that oversees the balance of power in the universe.",
+      "founding_chapter": "0",
+      "headquarters": "Council Chamber",
+      "source_chapter_start": "3",
+      "source_chapter_end": "ongoing",
+      "references": {
+        "characters": [
+          "Master Wei"
+        ],
+        "locations": [
+          "Council Chamber"
+        ]
+      },
+      "tags": [
+        "council",
+        "ancient",
+        "neutral"
+      ]
+    }
+  ]
+}

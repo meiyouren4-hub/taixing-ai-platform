@@ -1,0 +1,80 @@
+name: Database Migration
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target environment"
+        required: true
+        default: "staging"
+        type: choice
+        options:
+          - staging
+          - production
+
+  push:
+    branches: [main]
+    paths:
+      - "backend/migrations/**"
+      - "backend/alembic.ini"
+
+jobs:
+  migrate:
+    name: Run Database Migration
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.inputs.environment || 'staging' }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install alembic psycopg2-binary
+        working-directory: backend
+
+      - name: Run PostgreSQL migrations
+        run: |
+          alembic upgrade head
+        working-directory: backend
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+
+      - name: Run Neo4j migrations
+        run: |
+          python -c "
+          from neo4j import GraphDatabase
+          import os
+          uri = os.environ['NEO4J_URI']
+          user = os.environ['NEO4J_USER']
+          pwd = os.environ['NEO4J_PASSWORD']
+          driver = GraphDatabase.driver(uri, auth=(user, pwd))
+          with driver.session() as session:
+              with open('migrations/neo4j/001_neo4j_canonical.cypher') as f:
+                  for stmt in f.read().split(';'):
+                      stmt = stmt.strip()
+                      if stmt:
+                          session.run(stmt)
+          driver.close()
+          print('Neo4j migration complete')
+          "
+        working-directory: backend
+        continue-on-error: true
+        env:
+          NEO4J_URI: ${{ secrets.NEO4J_URI }}
+          NEO4J_USER: ${{ secrets.NEO4J_USER }}
+          NEO4J_PASSWORD: ${{ secrets.NEO4J_PASSWORD }}
+
+  rollback-ready:
+    name: Rollback Preparedness
+    runs-on: ubuntu-latest
+    needs: migrate
+    if: failure()
+    steps:
+      - run: |
+          echo "To rollback: cd backend && alembic downgrade -1"
+          echo "Run with DATABASE_URL from secrets."

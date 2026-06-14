@@ -1,0 +1,45 @@
+﻿# Taixing AI Platform — Caddy reverse proxy
+# Auto-provisions Let's Encrypt TLS for beta.taixing-ai.com
+# For local dev, use http://localhost:8080
+
+beta.taixing-ai.com {
+    # Security headers
+    header {
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        X-XSS-Protection "1; mode=block"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    }
+
+    # Rate limiting
+    rate_limit {
+        zone dynamic {
+            key {remote_host}
+            events 100
+            window 1m
+        }
+    }
+
+    # Frontend (Next.js)
+    handle_path /_next/* {
+        reverse_proxy frontend:3000
+    }
+    handle_path /api/* {
+        reverse_proxy backend:8000
+    }
+    handle {
+        reverse_proxy frontend:3000
+    }
+}
+
+# HTTP->HTTPS redirect
+http://beta.taixing-ai.com {
+    redir https://beta.taixing-ai.com{uri}
+}
+
+# Health check endpoint (internal)
+:8080 {
+    respond /health 200
+    reverse_proxy /api/* backend:8000
+}

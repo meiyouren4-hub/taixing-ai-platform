@@ -1,0 +1,323 @@
+{
+  "version": "1.0",
+  "entity_type": "Location",
+  "count": 11,
+  "locations": [
+    {
+      "uuid": "d4e5f6a7-0001-4000-8000-000000000001",
+      "name": "Forgotten Planet",
+      "aliases": [
+        "Planet X",
+        "The Lost World"
+      ],
+      "location_type": "planet",
+      "description": "A remote planet on the edge of the galaxy, home to ancient ruins.",
+      "source_chapter_start": "1",
+      "source_chapter_end": "1",
+      "parent_location": "",
+      "references": {
+        "characters": [
+          "Lu Yin"
+        ],
+        "events": [
+          "Star Academy Entrance Exam"
+        ]
+      },
+      "tags": [
+        "planet",
+        "remote",
+        "ruins"
+      ]
+    },
+    {
+      "uuid": "d4e5f6a7-0002-4000-8000-000000000002",
+      "name": "Star Academy Campus",
+      "aliases": [
+        "The Campus",
+        "Academy Grounds"
+      ],
+      "location_type": "institution",
+      "description": "The sprawling campus of the Star Academy, a center of learning and combat training.",
+      "source_chapter_start": "1",
+      "source_chapter_end": "ongoing",
+      "parent_location": "Central Planet",
+      "references": {
+        "characters": [
+          "Lu Yin",
+          "Master Wei"
+        ],
+        "factions": [
+          "Star Academy"
+        ],
+        "events": [
+          "Star Academy Entrance Exam"
+        ]
+      },
+      "tags": [
+        "academy",
+        "campus",
+        "training"
+      ]
+    },
+    {
+      "uuid": "d4e5f6a7-0003-4000-8000-000000000003",
+      "name": "Hidden Base Omega",
+      "aliases": [
+        "Base Omega",
+        "Rebel Hideout"
+      ],
+      "location_type": "base",
+      "description": "The secret headquarters of the Rebel forces, hidden in an asteroid belt.",
+      "source_chapter_start": "1",
+      "source_chapter_end": "ongoing",
+      "parent_location": "Asteroid Belt K7",
+      "references": {
+        "factions": [
+          "Rebels"
+        ],
+        "characters": [
+          "Alice",
+          "Charlie"
+        ],
+        "events": [
+          "Rebel Rally"
+        ]
+      },
+      "tags": [
+        "base",
+        "hidden",
+        "rebel"
+      ]
+    },
+    {
+      "uuid": "d4e5f6a7-0004-4000-8000-000000000004",
+      "name": "Imperial Capital",
+      "aliases": [
+        "The Capital",
+        "Imperial Throneworld"
+      ],
+      "location_type": "planet",
+      "description": "The seat of the Galactic Empire, a planet-spanning city of power and intrigue.",
+      "source_chapter_start": "1",
+      "source_chapter_end": "ongoing",
+      "parent_location": "",
+      "references": {
+        "factions": [
+          "Empire"
+        ],
+        "characters": [
+          "Bob"
+        ],
+        "events": [
+          "Empire Strike Back"
+        ]
+      },
+      "tags": [
+        "capital",
+        "empire",
+        "urban"
+      ]
+    },
+    {
+      "uuid": "d4e5f6a7-0005-4000-8000-000000000005",
+      "name": "Dawn Valley",
+      "aliases": [
+        "Valley of Dawn",
+        "First Battlefield"
+      ],
+      "location_type": "terrain",
+      "description": "A scenic valley on the frontier planet where the first battle erupted.",
+      "source_chapter_start": "1",
+      "source_chapter_end": "1",
+      "parent_location": "Frontier Planet",
+      "references": {
+        "events": [
+          "Dawn Battle"
+        ],
+        "characters": [
+          "Alice",
+          "Bob"
+        ]
+      },
+      "tags": [
+        "valley",
+        "battlefield",
+        "frontier"
+      ]
+    },
+    {
+      "uuid": "d4e5f6a7-0006-4000-8000-000000000006",
+      "name": "Library of Ages",
+      "aliases": [
+        "The Great Library",
+        "Archive of Eternity"
+      ],
+      "location_type": "landmark",
+      "description": "An ancient library within the Star Academy containing forbidden knowledge.",
+      "source_chapter_start": "2",
+      "source_chapter_end": "ongoing",
+      "parent_location": "Star Academy Campus",
+      "references": {
+        "characters": [
+          "Master Wei",
+          "Lu Yin"
+        ],
+        "factions": [
+          "Star Academy"
+        ]
+      },
+      "tags": [
+        "library",
+        "knowledge",
+        "ancient"
+      ]
+    },
+    {
+      "uuid": "d4e5f6a7-0007-4000-8000-000000000007",
+      "name": "Council Chamber",
+      "aliases": [
+        "Elder Hall",
+        "Chamber of Voices"
+      ],
+      "location_type": "room",
+      "description": "The meeting chamber of the Council of Elders.",
+      "source_chapter_start": "3",
+      "source_chapter_end": "ongoing",
+      "parent_location": "Neutral Zone Station",
+      "references": {
+        "factions": [
+          "Council of Elders"
+        ],
+        "characters": [
+          "Master Wei"
+        ],
+        "events": [
+          "Council Convenes"
+        ]
+      },
+      "tags": [
+        "council",
+        "chamber",
+        "neutral"
+      ]
+    },
+    {
+      "uuid": "d4e5f6a7-0101-4000-8000-000000000101",
+      "name": "Central Planet",
+      "aliases": [
+        "Central World",
+        "Core Planet"
+      ],
+      "location_type": "planet",
+      "description": "The central planet of the known galaxy, home to the Star Academy and major political powers.",
+      "source_chapter_start": "1",
+      "source_chapter_end": "ongoing",
+      "parent_location": "",
+      "references": {
+        "characters": [
+          "Lu Yin",
+          "Master Wei"
+        ],
+        "factions": [
+          "Star Academy"
+        ],
+        "events": []
+      },
+      "tags": [
+        "planet",
+        "central",
+        "academy"
+      ]
+    },
+    {
+      "uuid": "d4e5f6a7-0102-4000-8000-000000000102",
+      "name": "Asteroid Belt K7",
+      "aliases": [
+        "K7 Belt",
+        "The Debris Field"
+      ],
+      "location_type": "space",
+      "description": "A dense asteroid belt in the outer rim, hiding the Rebel base.",
+      "source_chapter_start": "1",
+      "source_chapter_end": "ongoing",
+      "parent_location": "",
+      "references": {
+        "characters": [
+          "Alice",
+          "Charlie"
+        ],
+        "factions": [
+          "Rebels"
+        ],
+        "events": [
+          "Rebel Rally"
+        ]
+      },
+      "tags": [
+        "asteroid",
+        "belt",
+        "hidden"
+      ]
+    },
+    {
+      "uuid": "d4e5f6a7-0103-4000-8000-000000000103",
+      "name": "Frontier Planet",
+      "aliases": [
+        "Border World",
+        "Outer Rim Planet"
+      ],
+      "location_type": "planet",
+      "description": "A remote frontier planet on the edge of Empire territory, site of many battles.",
+      "source_chapter_start": "1",
+      "source_chapter_end": "ongoing",
+      "parent_location": "",
+      "references": {
+        "characters": [
+          "Alice",
+          "Bob"
+        ],
+        "factions": [
+          "Empire",
+          "Rebels"
+        ],
+        "events": [
+          "Dawn Battle"
+        ]
+      },
+      "tags": [
+        "planet",
+        "frontier",
+        "battlefield"
+      ]
+    },
+    {
+      "uuid": "d4e5f6a7-0104-4000-8000-000000000104",
+      "name": "Neutral Zone Station",
+      "aliases": [
+        "Neutral Station",
+        "The Station"
+      ],
+      "location_type": "station",
+      "description": "A neutral space station in unclaimed territory, used for diplomatic meetings.",
+      "source_chapter_start": "3",
+      "source_chapter_end": "ongoing",
+      "parent_location": "",
+      "references": {
+        "characters": [
+          "Master Wei"
+        ],
+        "factions": [
+          "Council of Elders"
+        ],
+        "events": [
+          "Council Convenes"
+        ]
+      },
+      "tags": [
+        "station",
+        "neutral",
+        "diplomatic"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "version": "1.0",
+  "entity_type": "Timeline",
+  "count": 4,
+  "timeline": [
+    {
+      "uuid": "e5f6a7b8-0001-4000-8000-000000000001",
+      "tick": 1,
+      "name": "The Beginning",
+      "aliases": [
+        "Epoch Zero"
+      ],
+      "description": "Lu Yin takes the Star Academy exam. The Rebels launch their first attack.",
+      "source_chapter": "1",
+      "event_references": [
+        "Star Academy Entrance Exam",
+        "Dawn Battle"
+      ],
+      "participant_factions": [
+        "Star Academy",
+        "Rebels",
+        "Empire"
+      ],
+      "world_state_version": 1,
+      "tags": [
+        "epoch",
+        "beginning"
+      ]
+    },
+    {
+      "uuid": "e5f6a7b8-0002-4000-8000-000000000002",
+      "tick": 2,
+      "name": "Rebel Consolidation",
+      "aliases": [
+        "The Rally"
+      ],
+      "description": "Alice rallies the Rebels. Charlie joins the cause.",
+      "source_chapter": "2",
+      "event_references": [
+        "Rebel Rally"
+      ],
+      "participant_factions": [
+        "Rebels"
+      ],
+      "world_state_version": 2,
+      "tags": [
+        "rally",
+        "consolidation"
+      ]
+    },
+    {
+      "uuid": "e5f6a7b8-0003-4000-8000-000000000003",
+      "tick": 3,
+      "name": "Empire Retaliation",
+      "aliases": [
+        "The Counterstrike"
+      ],
+      "description": "Bob leads the Empire counterattack. Rebels forced into hiding.",
+      "source_chapter": "3",
+      "event_references": [
+        "Empire Strike Back"
+      ],
+      "participant_factions": [
+        "Empire",
+        "Rebels"
+      ],
+      "world_state_version": 3,
+      "tags": [
+        "battle",
+        "retaliation"
+      ]
+    },
+    {
+      "uuid": "e5f6a7b8-0004-4000-8000-000000000004",
+      "tick": 4,
+      "name": "Council Intervention",
+      "aliases": [
+        "Elder Intervention"
+      ],
+      "description": "The Council of Elders convenes to address the escalating conflict.",
+      "source_chapter": "4",
+      "event_references": [
+        "Council Convenes"
+      ],
+      "participant_factions": [
+        "Council of Elders"
+      ],
+      "world_state_version": 4,
+      "tags": [
+        "council",
+        "intervention"
+      ]
+    }
+  ]
+}

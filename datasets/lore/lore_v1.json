@@ -1,0 +1,130 @@
+{
+  "version": "1.0",
+  "entity_type": "Lore",
+  "count": 5,
+  "lore": [
+    {
+      "uuid": "f6a7b8c9-0001-4000-8000-000000000001",
+      "name": "The Forgotten Prophecy",
+      "aliases": [
+        "Ancient Prophecy",
+        "The Prediction"
+      ],
+      "category": "prophecy",
+      "content": "When the forgotten son returns from the edge of the galaxy, the balance of power shall shift. Three factions shall clash, and only one shall emerge to shape the new era.",
+      "source_chapter_start": "0",
+      "source_chapter_end": "0",
+      "tags": [
+        "prophecy",
+        "ancient",
+        "foretelling"
+      ],
+      "references": {
+        "characters": [
+          "Lu Yin"
+        ],
+        "factions": [
+          "Rebels",
+          "Empire",
+          "Council of Elders"
+        ],
+        "events": [
+          "Star Academy Entrance Exam"
+        ]
+      }
+    },
+    {
+      "uuid": "f6a7b8c9-0002-4000-8000-000000000002",
+      "name": "History of the Star Academy",
+      "aliases": [
+        "Academy Origins",
+        "Star Academy Founding"
+      ],
+      "category": "history",
+      "content": "The Star Academy was founded 1000 years ago by the first Council of Elders to train warriors capable of maintaining cosmic balance. It has produced some of the greatest heroes and villains in galactic history.",
+      "source_chapter_start": "1",
+      "source_chapter_end": "ongoing",
+      "tags": [
+        "history",
+        "academy",
+        "founding"
+      ],
+      "references": {
+        "factions": [
+          "Star Academy",
+          "Council of Elders"
+        ],
+        "locations": [
+          "Star Academy Campus"
+        ]
+      }
+    },
+    {
+      "uuid": "f6a7b8c9-0003-4000-8000-000000000003",
+      "name": "The Empire Rise",
+      "aliases": [
+        "Empire History",
+        "Rise of Tyranny"
+      ],
+      "category": "history",
+      "content": "The Galactic Empire rose from the ashes of the Old Republic 500 years ago. Emperor Zarkon consolidated power through military might and political manipulation.",
+      "source_chapter_start": "0",
+      "source_chapter_end": "ongoing",
+      "tags": [
+        "history",
+        "empire",
+        "rise"
+      ],
+      "references": {
+        "factions": [
+          "Empire"
+        ],
+        "locations": [
+          "Imperial Capital"
+        ]
+      }
+    },
+    {
+      "uuid": "f6a7b8c9-0004-4000-8000-000000000004",
+      "name": "Power Levels Explained",
+      "aliases": [
+        "Cultivation System",
+        "Power Ranking"
+      ],
+      "category": "mechanics",
+      "content": "Power levels range from 1 to 100. Levels 1-20: Novice, 21-40: Apprentice, 41-60: Adept, 61-80: Master, 81-95: Grandmaster, 96-100: Legendary.",
+      "source_chapter_start": "1",
+      "source_chapter_end": "ongoing",
+      "tags": [
+        "mechanics",
+        "power",
+        "ranking"
+      ]
+    },
+    {
+      "uuid": "f6a7b8c9-0005-4000-8000-000000000005",
+      "name": "Faction Relations Overview",
+      "aliases": [
+        "Political Landscape",
+        "Power Map"
+      ],
+      "category": "lore",
+      "content": "The Rebels and Empire are in direct conflict. The Star Academy remains neutral but is suspected of favoring the Rebels. The Council of Elders watches from the shadows.",
+      "source_chapter_start": "3",
+      "source_chapter_end": "ongoing",
+      "tags": [
+        "politics",
+        "factions",
+        "overview"
+      ],
+      "references": {
+        "factions": [
+          "Rebels",
+          "Empire",
+          "Star Academy",
+          "Council of Elders"
+        ]
+      }
+    }
+  ]
+}

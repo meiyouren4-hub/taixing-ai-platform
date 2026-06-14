@@ -1,0 +1,230 @@
+{
+  "version": "1.0",
+  "entity_type": "Event",
+  "count": 5,
+  "events": [
+    {
+      "uuid": "c3d4e5f6-0001-4000-8000-000000000001",
+      "name": "Star Academy Entrance Exam",
+      "aliases": [
+        "The Exam",
+        "Academy Trials"
+      ],
+      "description": "Lu Yin takes the Star Academy entrance exam and proves his worth.",
+      "chapter": "1",
+      "event_type": "exam",
+      "significance": "major",
+      "source_chapter_start": "1",
+      "source_chapter_end": "1",
+      "participants": [
+        "Lu Yin",
+        "Master Wei"
+      ],
+      "participant_factions": [
+        "Star Academy"
+      ],
+      "references": {
+        "characters": [
+          "Lu Yin",
+          "Master Wei"
+        ],
+        "factions": [
+          "Star Academy"
+        ],
+        "locations": [
+          "Star Academy Campus"
+        ],
+        "events": []
+      },
+      "outcomes": [
+        "Lu Yin admitted to Star Academy",
+        "Master Wei becomes Lu Yin mentor"
+      ],
+      "tags": [
+        "exam",
+        "origin",
+        "academy"
+      ]
+    },
+    {
+      "uuid": "c3d4e5f6-0002-4000-8000-000000000002",
+      "name": "Dawn Battle",
+      "aliases": [
+        "Battle of Dawn",
+        "First Clash"
+      ],
+      "description": "The first clash between the Rebels and the Empire forces.",
+      "chapter": "1",
+      "event_type": "battle",
+      "significance": "major",
+      "source_chapter_start": "1",
+      "source_chapter_end": "1",
+      "participants": [
+        "Alice",
+        "Bob",
+        "Lu Yin"
+      ],
+      "participant_factions": [
+        "Rebels",
+        "Empire"
+      ],
+      "references": {
+        "characters": [
+          "Alice",
+          "Bob",
+          "Lu Yin"
+        ],
+        "factions": [
+          "Rebels",
+          "Empire"
+        ],
+        "locations": [
+          "Dawn Valley"
+        ],
+        "events": []
+      },
+      "outcomes": [
+        "Rebels gain strategic advantage",
+        "Alice recognized as threat by Empire"
+      ],
+      "tags": [
+        "battle",
+        "war",
+        "conflict"
+      ]
+    },
+    {
+      "uuid": "c3d4e5f6-0003-4000-8000-000000000003",
+      "name": "Rebel Rally",
+      "aliases": [
+        "The Gathering",
+        "Rebel Summit"
+      ],
+      "description": "Alice rallies the Rebel forces and gains new allies.",
+      "chapter": "2",
+      "event_type": "rally",
+      "significance": "major",
+      "source_chapter_start": "2",
+      "source_chapter_end": "2",
+      "participants": [
+        "Alice",
+        "Charlie"
+      ],
+      "participant_factions": [
+        "Rebels"
+      ],
+      "references": {
+        "characters": [
+          "Alice",
+          "Charlie"
+        ],
+        "factions": [
+          "Rebels"
+        ],
+        "locations": [
+          "Hidden Base Omega"
+        ],
+        "events": [
+          "Dawn Battle"
+        ]
+      },
+      "outcomes": [
+        "Charlie joins the Rebels",
+        "Rebel morale boosted"
+      ],
+      "tags": [
+        "rally",
+        "recruitment",
+        "resistance"
+      ]
+    },
+    {
+      "uuid": "c3d4e5f6-0004-4000-8000-000000000004",
+      "name": "Empire Strike Back",
+      "aliases": [
+        "Empire Counterattack",
+        "Operation Retribution"
+      ],
+      "description": "The Empire retaliates against the Rebel uprising.",
+      "chapter": "3",
+      "event_type": "battle",
+      "significance": "major",
+      "source_chapter_start": "3",
+      "source_chapter_end": "3",
+      "participants": [
+        "Bob"
+      ],
+      "participant_factions": [
+        "Empire"
+      ],
+      "references": {
+        "characters": [
+          "Bob"
+        ],
+        "factions": [
+          "Empire"
+        ],
+        "locations": [
+          "Imperial Capital"
+        ],
+        "events": [
+          "Dawn Battle",
+          "Rebel Rally"
+        ]
+      },
+      "outcomes": [
+        "Empire reasserts control",
+        "Rebels forced into hiding"
+      ],
+      "tags": [
+        "battle",
+        "counterattack",
+        "empire"
+      ]
+    },
+    {
+      "uuid": "c3d4e5f6-0005-4000-8000-000000000005",
+      "name": "Council Convenes",
+      "aliases": [
+        "Elder Council Meeting",
+        "The Convocation"
+      ],
+      "description": "The Council of Elders convenes to address the growing conflict.",
+      "chapter": "4",
+      "event_type": "political",
+      "significance": "major",
+      "source_chapter_start": "4",
+      "source_chapter_end": "4",
+      "participants": [
+        "Master Wei"
+      ],
+      "participant_factions": [
+        "Council of Elders"
+      ],
+      "references": {
+        "characters": [
+          "Master Wei"
+        ],
+        "factions": [
+          "Council of Elders"
+        ],
+        "locations": [
+          "Council Chamber"
+        ],
+        "events": [
+          "Dawn Battle",
+          "Empire Strike Back"
+        ]
+      },
+      "outcomes": [
+        "Council intervenes in conflict",
+        "Lu Yin path becomes clearer"
+      ],
+      "tags": [
+        "political",
+        "council",
+        "intervention"
+      ]
+    }
+  ]
+}

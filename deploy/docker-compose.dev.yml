@@ -1,0 +1,99 @@
+﻿version: "3.8"
+
+networks:
+  taixing-net:
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: taixing-caddy-dev
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    networks:
+      - taixing-net
+    depends_on:
+      - backend
+      - frontend
+    command: caddy run --config /etc/caddy/Caddyfile --adapter caddyfile
+
+  postgres:
+    build:
+      context: ..
+      dockerfile: docker/postgres/Dockerfile
+    container_name: taixing-postgres-dev
+    environment:
+      POSTGRES_USER: taixing
+      POSTGRES_PASSWORD: dev_password
+      POSTGRES_DB: taixing
+    ports:
+      - "5432:5432"
+    networks:
+      - taixing-net
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  neo4j:
+    build:
+      context: ..
+      dockerfile: docker/neo4j/Dockerfile
+    container_name: taixing-neo4j-dev
+    environment:
+      NEO4J_AUTH: neo4j/dev_password
+    ports:
+      - "7687:7687"
+      - "7474:7474"
+    networks:
+      - taixing-net
+    volumes:
+      - neodata:/data
+
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/backend/Dockerfile
+    container_name: taixing-backend-dev
+    environment:
+      ENVIRONMENT: development
+      POSTGRES_SERVER: postgres
+      POSTGRES_USER: taixing
+      POSTGRES_PASSWORD: dev_password
+      POSTGRES_DB: taixing
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: dev_password
+      LLM_API_KEY: ${LLM_API_KEY:-sk-placeholder}
+      LLM_MODEL: gpt-4o-mini
+      CORS_ORIGINS: http://localhost:3000,http://localhost:8080
+      JWT_SECRET: dev-jwt-secret-not-for-production
+      LOG_LEVEL: DEBUG
+    ports:
+      - "8000:8000"
+    networks:
+      - taixing-net
+    depends_on:
+      postgres:
+        condition: service_started
+      neo4j:
+        condition: service_started
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/frontend/Dockerfile
+    container_name: taixing-frontend-dev
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    networks:
+      - taixing-net
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  neodata:
+  caddy_data:

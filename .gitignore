@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.pytest_cache/
+*.coverage
+coverage/
+htmlcov/
+.coverage*
+
+# Node
+node_modules/
+.next/
+*.tsbuildinfo
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+.env.*.local
+!deploy/.env.production
+!deploy/.env.template
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Docker
+data/
+volumes/
+
+# Backups
+backend/backups/
+*.bak
+
+# Logs
+*.log

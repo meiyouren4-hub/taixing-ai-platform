@@ -1,0 +1,42 @@
+{
+  "entity_type": "Location",
+  "version": "1.0",
+  "required_fields": [
+    "uuid",
+    "name",
+    "location_type",
+    "description"
+  ],
+  "optional_fields": [
+    "aliases",
+    "source_chapter_start",
+    "source_chapter_end",
+    "parent_location",
+    "references",
+    "tags"
+  ],
+  "field_validation": {
+    "location_type": {
+      "type": "string",
+      "enum": [
+        "planet",
+        "moon",
+        "station",
+        "city",
+        "base",
+        "institution",
+        "landmark",
+        "terrain",
+        "room",
+        "region",
+        "continent",
+        "other"
+      ]
+    },
+    "parent_location": {
+      "type": "string",
+      "ref_entity": "Location",
+      "nullable": true
+    }
+  }
+}

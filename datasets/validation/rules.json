@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "description": "Cross-entity validation rules",
+  "global_rules": [
+    {
+      "id": "G001",
+      "rule": "UUID unique",
+      "severity": "error"
+    },
+    {
+      "id": "G002",
+      "rule": "Chapter ordering",
+      "severity": "warning"
+    }
+  ],
+  "cross_reference_rules": [
+    {
+      "id": "XR001",
+      "rule": "Character.faction exists in factions",
+      "severity": "error"
+    },
+    {
+      "id": "XR002",
+      "rule": "Event.participants exist in characters",
+      "severity": "error"
+    },
+    {
+      "id": "XR003",
+      "rule": "Timeline references exist in events",
+      "severity": "error"
+    }
+  ]
+}

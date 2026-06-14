@@ -1,0 +1,6 @@
+﻿[project]
+name = "taixing-graphrag"
+version = "1.0.0"
+description = "Taixing GraphRAG Retrieval System"
+requires-python = ">=3.11"
+dependencies = []

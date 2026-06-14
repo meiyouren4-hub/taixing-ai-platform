@@ -1,0 +1,13 @@
+﻿// Neo4j Schema — Taixing AI Platform
+// Constraints and indexes
+
+CREATE CONSTRAINT IF NOT EXISTS FOR (c:Character) REQUIRE c.name IS UNIQUE;
+CREATE CONSTRAINT IF NOT EXISTS FOR (f:Faction) REQUIRE f.name IS UNIQUE;
+CREATE CONSTRAINT IF NOT EXISTS FOR (e:Event) REQUIRE e.name IS UNIQUE;
+CREATE CONSTRAINT IF NOT EXISTS FOR (l:Location) REQUIRE l.name IS UNIQUE;
+CREATE CONSTRAINT IF NOT EXISTS FOR (le:Lore) REQUIRE le.name IS UNIQUE;
+
+CREATE INDEX IF NOT EXISTS FOR (c:Character) ON (c.faction);
+CREATE INDEX IF NOT EXISTS FOR (e:Event) ON (e.chapter);
+CREATE INDEX IF NOT EXISTS FOR (l:Location) ON (l.location_type);
+CREATE INDEX IF NOT EXISTS FOR (le:Lore) ON (le.category);

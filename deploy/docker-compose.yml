@@ -1,0 +1,123 @@
+﻿version: "3.8"
+
+networks:
+  taixing-net:
+    driver: bridge
+
+services:
+  # --- Reverse Proxy (Caddy + auto HTTPS) ---
+  caddy:
+    image: caddy:2-alpine
+    container_name: taixing-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8080:8080"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - taixing-net
+    depends_on:
+      backend:
+        condition: service_started
+      frontend:
+        condition: service_started
+
+  # --- PostgreSQL ---
+  postgres:
+    build:
+      context: ..
+      dockerfile: docker/postgres/Dockerfile
+    container_name: taixing-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: taixing
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?err}
+      POSTGRES_DB: taixing
+    networks:
+      - taixing-net
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U taixing"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # --- Neo4j ---
+  neo4j:
+    build:
+      context: ..
+      dockerfile: docker/neo4j/Dockerfile
+    container_name: taixing-neo4j
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?err}
+      NEO4J_dbms_memory_pagecache_size: 512M
+      NEO4J_dbms_memory_heap_max__size: 1G
+    networks:
+      - taixing-net
+    volumes:
+      - neodata:/data
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p ${NEO4J_PASSWORD:?err} 'RETURN 1'"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+
+  # --- Backend (FastAPI) ---
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/backend/Dockerfile
+    container_name: taixing-backend
+    restart: unless-stopped
+    environment:
+      ENVIRONMENT: production
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      POSTGRES_SERVER: postgres
+      POSTGRES_USER: taixing
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?err}
+      POSTGRES_DB: taixing
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:?err}
+      LLM_API_KEY: ${LLM_API_KEY:?err}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      CORS_ORIGINS: ${CORS_ORIGINS:-https://beta.taixing-ai.com}
+      JWT_SECRET: ${JWT_SECRET:?err}
+    networks:
+      - taixing-net
+    expose:
+      - "8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      neo4j:
+        condition: service_healthy
+
+  # --- Frontend (Next.js) ---
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/frontend/Dockerfile
+    container_name: taixing-frontend
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_URL: https://beta.taixing-ai.com/api
+    networks:
+      - taixing-net
+    expose:
+      - "3000"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  neodata:
+  caddy_data:
+  caddy_config:

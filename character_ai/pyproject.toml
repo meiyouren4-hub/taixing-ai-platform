@@ -1,0 +1,6 @@
+﻿[project]
+name = "taixing-character-ai"
+version = "1.0.0"
+description = "Taixing Character AI — Brain, Memory, Chat"
+requires-python = ">=3.11"
+dependencies = []

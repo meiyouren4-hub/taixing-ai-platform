@@ -1,0 +1,37 @@
+{
+  "entity_type": "Faction",
+  "version": "1.0",
+  "required_fields": [
+    "uuid",
+    "name",
+    "description"
+  ],
+  "optional_fields": [
+    "aliases",
+    "leader",
+    "founding_chapter",
+    "headquarters",
+    "source_chapter_start",
+    "source_chapter_end",
+    "references",
+    "tags"
+  ],
+  "field_validation": {
+    "name": {
+      "type": "string",
+      "unique": true
+    },
+    "leader": {
+      "type": "string",
+      "ref_entity": "Character",
+      "ref_field": "name",
+      "nullable": true
+    },
+    "headquarters": {
+      "type": "string",
+      "ref_entity": "Location",
+      "ref_field": "name",
+      "nullable": true
+    }
+  }
+}

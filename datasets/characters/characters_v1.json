@@ -1,0 +1,185 @@
+{
+  "version": "1.0",
+  "entity_type": "Character",
+  "count": 5,
+  "characters": [
+    {
+      "uuid": "a1b2c3d4-0001-4000-8000-000000000001",
+      "name": "Lu Yin",
+      "aliases": [
+        "Lu Xiaoxuan",
+        "The Forgotten Son",
+        "Star Weaver"
+      ],
+      "faction": "Star Academy",
+      "description": "A young warrior from a forgotten planet, driven by ambition to uncover the truth of the universe.",
+      "power_level": 65,
+      "morale": 70,
+      "status": "active",
+      "importance": "protagonist",
+      "source_chapter_start": "1",
+      "source_chapter_end": "ongoing",
+      "references": {
+        "factions": [
+          "Star Academy",
+          "Council of Elders"
+        ],
+        "events": [
+          "Star Academy Entrance Exam",
+          "Dawn Battle"
+        ],
+        "locations": [
+          "Forgotten Planet",
+          "Star Academy Campus"
+        ],
+        "characters": [
+          "Alice",
+          "Master Wei"
+        ]
+      },
+      "tags": [
+        "protagonist",
+        "warrior",
+        "academy"
+      ],
+      "embedding": []
+    },
+    {
+      "uuid": "a1b2c3d4-0002-4000-8000-000000000002",
+      "name": "Alice",
+      "aliases": [
+        "Alice the Brave",
+        "Rebel Flame"
+      ],
+      "faction": "Rebels",
+      "description": "A brave fighter for freedom, leading the rebellion against the Empire.",
+      "power_level": 70,
+      "morale": 60,
+      "status": "active",
+      "importance": "major",
+      "source_chapter_start": "1",
+      "source_chapter_end": "12",
+      "references": {
+        "factions": [
+          "Rebels"
+        ],
+        "events": [
+          "Dawn Battle",
+          "Rebel Rally"
+        ],
+        "characters": [
+          "Lu Yin",
+          "Bob",
+          "Charlie"
+        ]
+      },
+      "tags": [
+        "rebel",
+        "fighter",
+        "leader"
+      ]
+    },
+    {
+      "uuid": "a1b2c3d4-0003-4000-8000-000000000003",
+      "name": "Bob",
+      "aliases": [
+        "Bob the Strategist",
+        "Shadow Commander"
+      ],
+      "faction": "Empire",
+      "description": "A cunning strategist serving the Empire, known for his tactical brilliance.",
+      "power_level": 80,
+      "morale": 50,
+      "status": "active",
+      "importance": "major",
+      "source_chapter_start": "1",
+      "source_chapter_end": "ongoing",
+      "references": {
+        "factions": [
+          "Empire"
+        ],
+        "events": [
+          "Dawn Battle",
+          "Empire Strike Back"
+        ],
+        "characters": [
+          "Alice",
+          "Lu Yin"
+        ]
+      },
+      "tags": [
+        "strategist",
+        "empire",
+        "antagonist"
+      ]
+    },
+    {
+      "uuid": "a1b2c3d4-0004-4000-8000-000000000004",
+      "name": "Charlie",
+      "aliases": [
+        "Young Charlie",
+        "The Idealist"
+      ],
+      "faction": "Rebels",
+      "description": "A young idealist who believes in diplomacy over war.",
+      "power_level": 40,
+      "morale": 80,
+      "status": "active",
+      "importance": "supporting",
+      "source_chapter_start": "2",
+      "source_chapter_end": "8",
+      "references": {
+        "factions": [
+          "Rebels"
+        ],
+        "events": [
+          "Rebel Rally"
+        ],
+        "characters": [
+          "Alice"
+        ]
+      },
+      "tags": [
+        "idealist",
+        "diplomat"
+      ]
+    },
+    {
+      "uuid": "a1b2c3d4-0005-4000-8000-000000000005",
+      "name": "Master Wei",
+      "aliases": [
+        "Wei the Wise",
+        "Elder Wei"
+      ],
+      "faction": "Star Academy",
+      "description": "An ancient master at the Star Academy, keeper of forbidden knowledge.",
+      "power_level": 95,
+      "morale": 85,
+      "status": "active",
+      "importance": "major",
+      "source_chapter_start": "1",
+      "source_chapter_end": "ongoing",
+      "references": {
+        "factions": [
+          "Star Academy",
+          "Council of Elders"
+        ],
+        "events": [
+          "Star Academy Entrance Exam"
+        ],
+        "characters": [
+          "Lu Yin"
+        ],
+        "locations": [
+          "Star Academy Campus",
+          "Library of Ages"
+        ]
+      },
+      "tags": [
+        "master",
+        "wise",
+        "mentor"
+      ]
+    }
+  ]
+}

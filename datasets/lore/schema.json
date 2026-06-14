@@ -1,0 +1,70 @@
+{
+  "entity_type": "Lore",
+  "version": "1.0",
+  "required_fields": [
+    "uuid",
+    "name",
+    "category",
+    "content"
+  ],
+  "optional_fields": [
+    "aliases",
+    "source_chapter_start",
+    "source_chapter_end",
+    "tags",
+    "references"
+  ],
+  "field_validation": {
+    "category": {
+      "type": "string",
+      "enum": [
+        "prophecy",
+        "history",
+        "mechanics",
+        "lore",
+        "character_background",
+        "location_history",
+        "faction_history",
+        "event_account",
+        "other"
+      ]
+    },
+    "content": {
+      "type": "string",
+      "min_length": 10
+    },
+    "references": {
+      "type": "object",
+      "properties": {
+        "characters": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "ref_entity": "Character"
+          }
+        },
+        "factions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "ref_entity": "Faction"
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "ref_entity": "Event"
+          }
+        },
+        "locations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "ref_entity": "Location"
+          }
+        }
+      }
+    }
+  }
+}

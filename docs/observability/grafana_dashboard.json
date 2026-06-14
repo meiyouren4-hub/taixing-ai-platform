@@ -1,0 +1,21 @@
+﻿{
+  "title": "Taixing AI Platform - Observability",
+  "version": 1,
+  "panels": [
+    {"title": "HTTP Requests", "type": "graph", "targets": [{"expr": "taixing_http_requests_total", "legendFormat": "Requests"}], "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0}},
+    {"title": "HTTP Errors", "type": "graph", "targets": [{"expr": "taixing_http_errors_total", "legendFormat": "Errors"}], "gridPos": {"h": 8, "w": 6, "x": 12, "y": 0}},
+    {"title": "Error Rate", "type": "gauge", "targets": [{"expr": "taixing_http_error_rate_percent"}], "gridPos": {"h": 8, "w": 6, "x": 18, "y": 0}},
+    {"title": "Endpoint Latency p95", "type": "graph", "targets": [{"expr": "taixing_endpoint_latency_ms{percentile=\"p95\"}", "legendFormat": "{{endpoint}}"}], "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8}},
+    {"title": "Endpoint Latency p99", "type": "graph", "targets": [{"expr": "taixing_endpoint_latency_ms{percentile=\"p99\"}", "legendFormat": "{{endpoint}}"}], "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8}},
+    {"title": "Database Status", "type": "stat", "targets": [{"expr": "taixing_db_postgres_status", "legendFormat": "PostgreSQL"}, {"expr": "taixing_db_neo4j_status", "legendFormat": "Neo4j"}], "gridPos": {"h": 6, "w": 8, "x": 0, "y": 16}},
+    {"title": "DB Query Count", "type": "graph", "targets": [{"expr": "taixing_db_postgres_queries_total", "legendFormat": "PG Queries"}, {"expr": "taixing_db_neo4j_queries_total", "legendFormat": "Neo4j Queries"}], "gridPos": {"h": 6, "w": 8, "x": 8, "y": 16}},
+    {"title": "DB Query Errors", "type": "graph", "targets": [{"expr": "taixing_db_postgres_query_errors", "legendFormat": "PG Errors"}, {"expr": "taixing_db_neo4j_query_errors", "legendFormat": "Neo4j Errors"}], "gridPos": {"h": 6, "w": 8, "x": 16, "y": 16}},
+    {"title": "LLM Total Calls", "type": "graph", "targets": [{"expr": "taixing_llm_total_calls", "legendFormat": "LLM Calls"}], "gridPos": {"h": 6, "w": 8, "x": 0, "y": 22}},
+    {"title": "LLM Token Usage", "type": "graph", "targets": [{"expr": "taixing_llm_total_tokens", "legendFormat": "Tokens"}], "gridPos": {"h": 6, "w": 8, "x": 8, "y": 22}},
+    {"title": "LLM Cost USD", "type": "graph", "targets": [{"expr": "taixing_llm_total_cost_usd", "legendFormat": "Cost USD"}], "gridPos": {"h": 6, "w": 8, "x": 16, "y": 22}},
+    {"title": "System Uptime", "type": "stat", "targets": [{"expr": "taixing_uptime_seconds", "legendFormat": "Uptime"}], "gridPos": {"h": 6, "w": 12, "x": 0, "y": 28}},
+    {"title": "Request Rate", "type": "graph", "targets": [{"expr": "rate(taixing_http_requests_total[5m])", "legendFormat": "req/s"}], "gridPos": {"h": 6, "w": 12, "x": 12, "y": 28}}
+  ],
+  "schemaVersion": 27,
+  "tags": ["taixing", "observability", "production"]
+}
